@@ -8,7 +8,7 @@
 
 ## 1. About this document
 
-The vision explains why SnagList should exist. This document is about what it actually has to do. We start with the people involved, walk through a typical job, and then list the requirements in a form we can refer back to when we get to use cases, design, and testing.
+The vision explains why SnagList should exist. This document is about what it actually has to do. We start with the people involved, introduce personas and their scenarios, and then list the requirements in a form we can refer back to when we get to use cases, design, and testing.
 
 Every requirement has an ID (FR for functional, NFR for non-functional), so later documents can point to it. Priorities use MoSCoW:
 
@@ -39,19 +39,104 @@ A few things stood out when we wrote this table:
 
 ---
 
-## 3. A typical job, start to finish
+## 3. Personas and scenarios
 
-To keep the requirements grounded, here is the scenario we kept coming back to.
+The stakeholder table describes roles. To design for real people, we made one persona for each of the three main roles. They're invented, but each is put together from the kind of people we expect to use SnagList, and we'll adjust them after talking to real contractors.
 
-> Marek is renovating a two-bedroom apartment. Two weeks before handover he walks through it with the owner, Anna. He opens the project in SnagList on his phone, picks a room, taps a spot on the floor plan, takes a photo of a chipped tile, and types "replace chipped tile next to bathtub." He assigns it to his tiler with a deadline of Friday. By the end of the walk there are 27 items.
->
-> Each subcontractor gets a message with a link. The tiler opens it, sees his four items with photos and locations, fixes them over two days, and marks each one as fixed with an "after" photo.
->
-> Marek checks the fixes. Three are fine, so he closes them. One isn't, because the grout colour doesn't match, so he reopens it with a comment. Anna checks the progress page in the evening and sees "21 of 27 closed."
->
-> When everything is closed, Marek generates a handover report with before and after photos. Anna signs it on her phone, and Marek sends the final invoice the same day.
+The inspector or architect from section 2 doesn't get a persona yet. They only appear on bigger jobs, and the first version mostly serves them through the handover report.
 
-Almost every functional requirement below comes from a step in this story.
+### 3.1 Persona: Marek, the contractor
+
+| | |
+|---|---|
+| **Age** | 41 |
+| **Location** | Kraków |
+| **Business** | Runs a small renovation company on his own. Works with about six regular subcontractors and usually has two or three apartments on the go. |
+| **Tech comfort** | Medium. Uses WhatsApp, Google Maps, and his bank's app every day. Has tried a couple of "construction apps" that a friend recommended and gave up on both within a week. |
+| **Devices** | Android phone, a laptop at home that he uses in the evenings for quotes and invoices |
+| **Goals** | Finish jobs on schedule, get paid in full, and stop spending evenings chasing people |
+| **Frustrations** | Forgetting small items until the client points them out. Driving across the city to check a fix that turns out not to be done. Arguments at handover about things he "never mentioned." |
+
+> "I don't need another system. I need to stop losing track of the little things at the end."
+
+**Scenario: the final walkthrough**
+
+Marek is two weeks away from handing over a two-bedroom apartment on Długa Street. On Saturday morning he walks through it with the owner, Anna.
+
+Before they start, he opens the project on his phone. He set it up on Monday evening: the address, Anna's name, and one area per room, with the floor plan the architect sent him (FR-02, FR-03, FR-04). In the bathroom Anna points at a chipped tile next to the bathtub. Marek taps the spot on the floor plan, takes a photo, and types "replace chipped tile next to bathtub" (FR-07, FR-08, FR-09). He picks Tomasz, his regular tiler, from his saved list and sets the deadline to Friday (FR-06, FR-15). The whole thing takes less than a minute, so they keep walking.
+
+By the end there are 27 items across five subcontractors. Each of them gets a message with a link before Marek has even left the building (FR-16, FR-25).
+
+On Wednesday his phone tells him Tomasz has marked three items as fixed (FR-26). Marek looks at the after photos during his lunch break. Two are clearly fine, so he closes them. The third shows new grout in the wrong colour, so he reopens it with a comment: "grout should be light grey, not white" (FR-20). He doesn't need to drive over to check.
+
+On Thursday evening he filters the list to see only overdue items (FR-13). One is the electrician's. He calls him, and it's done the next morning.
+
+### 3.2 Persona: Tomasz, the subcontractor
+
+| | |
+|---|---|
+| **Age** | 34 |
+| **Trade** | Tiler, self-employed |
+| **Work** | Takes jobs from four or five different contractors, often two sites in the same day |
+| **Tech comfort** | Comfortable with his phone, but has no patience for anything that needs a password or an app install. Usually has dusty or wet hands on site. |
+| **Devices** | iPhone with a cracked screen |
+| **Goals** | Know exactly what he has to fix and where, do it in one visit, and get the next job from the same contractor |
+| **Frustrations** | Messages like "fix the corner in the bathroom" with no photo. Finding out about an extra item on the last day. Being blamed for damage another trade caused. |
+
+> "Send me a photo and tell me which room. That's all I need."
+
+**Scenario: fixing items between jobs**
+
+On Saturday afternoon Tomasz gets a message: "Marek Nowak has assigned you 4 items at Długa 14. Deadline: Friday." He taps the link. There's no login screen, just his four items, each with a photo, the room, and a pin on the floor plan (FR-16). He can't see the other subcontractors' items, which he doesn't care about anyway (NFR-07).
+
+He sees that two items need the same grout, so he buys it on Monday on the way to another site. On Tuesday he spends two hours at the apartment and fixes three items. For each one he taps "Mark as fixed", and the app asks him for an after photo before it lets him continue (FR-17).
+
+The fourth item, a cracked tile behind the washing machine, can't be fixed until the machine is moved. He leaves a comment: "need the washing machine moved first, will come back Thursday" (FR-18). This way Marek knows why it's still open, without a phone call.
+
+On Wednesday he gets another message: one of his fixes has been reopened because of the grout colour (FR-25). He reads Marek's comment, takes the right grout with him on Thursday, and fixes both remaining items in one visit. The day before the deadline he would have got a reminder (FR-27), but he's already done.
+
+### 3.3 Persona: Anna, the client
+
+| | |
+|---|---|
+| **Age** | 36 |
+| **Occupation** | Works in marketing at a large company in Kraków |
+| **Situation** | Bought her first apartment and is paying for a full renovation. Lives with her parents until it's finished, so every week of delay matters. |
+| **Tech comfort** | High. Uses lots of apps, but has no idea how construction works and no time to learn. |
+| **Devices** | iPhone, work laptop |
+| **Goals** | Move in on time, be sure nothing was skipped, and only pay the final invoice when she's happy |
+| **Frustrations** | Not knowing what's happening without calling Marek. Feeling she has to keep her own list "just in case." Worrying that if she signs too early, problems won't get fixed. |
+
+> "I don't want to nag him every day. I just want to know where things are."
+
+**Scenario: following progress and signing off**
+
+After the Saturday walkthrough, Marek sends Anna a link to the project. That evening she opens it on her phone and sees all 27 items with photos, and "0 of 27 closed" at the top (FR-21). For the first time, she feels she doesn't need to keep her own notes.
+
+On Wednesday evening she checks again: 21 of 27 closed. She opens a few items and compares the before and after photos. On the kitchen backsplash she isn't sure the new tile matches, so she leaves a comment asking Marek to double-check (FR-22). She can comment, but she can't close or reopen anything herself, which she's fine with.
+
+The next Saturday Marek messages her that everything is closed. He generates the handover report and sends it to her (FR-23). She walks through the apartment with the PDF open on her phone, checks a few items in person, and signs it on the screen (FR-24). Marek sends the final invoice that afternoon, and Anna pays it the same weekend, knowing there's a dated record of every fix.
+
+### 3.4 Scenario: when something goes wrong
+
+Not every job goes smoothly, so we also wrote down a scenario about a dispute.
+
+Three weeks after handover, Anna messages Marek. There's a crack in the bathroom grout, and she says it was there before and never fixed. Marek opens the archived project (FR-05). The item for that wall shows the original before photo, Tomasz's after photo from Thursday, Marek's verification, and Anna's signature on the report, each with a date and time that nobody can change (FR-29, FR-30).
+
+The photos show the grout was intact at handover, so the crack is new, probably from the building settling. Marek sends Anna the item, and because the record is clear, they calmly agree he'll fix it as a warranty repair instead of arguing about whose fault it is.
+
+This scenario is the reason the history log is a *Must* and why records are kept after a project is archived (NFR-09).
+
+### 3.5 How the scenarios connect to the requirements
+
+| Scenario | Main requirements it exercises |
+|---|---|
+| Marek: final walkthrough | FR-02, FR-03, FR-04, FR-06, FR-07, FR-08, FR-09, FR-13, FR-15, FR-16, FR-20, FR-25, FR-26 |
+| Tomasz: fixing items between jobs | FR-16, FR-17, FR-18, FR-25, FR-27, NFR-02, NFR-07 |
+| Anna: following progress and signing off | FR-21, FR-22, FR-23, FR-24 |
+| When something goes wrong | FR-05, FR-29, FR-30, NFR-09 |
+
+If a requirement in section 4 doesn't appear in any scenario, we should ask whether it really belongs in the first version.
 
 ---
 
